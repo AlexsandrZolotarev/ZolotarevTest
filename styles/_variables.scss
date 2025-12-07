@@ -1,0 +1,23 @@
+@use "helpers" as *;
+
+:root {
+  --color-light: #ffffff;
+  --color-black: black;
+  --color-accent: #ffd11a;
+  --color-gray: #787a80;
+  --color-gray2: #9a9ca5;
+  --color-blue: #5a87fc;
+  --color-green: #03cea4;
+  --color-red: #f52f6e;
+  --color-red2: #ff5500;
+  --font-family-base: "Lato", sans-serif;
+  --container-width: #{rem(1920)};
+  --container-padding-x: #{rem(150)};
+  --transition-duration: 0.2s;
+  @include laptop {
+    --container-padding-x: #{rem(80)};
+  }
+  @include mobile {
+    --container-padding-x: #{rem(20)};
+  }
+}

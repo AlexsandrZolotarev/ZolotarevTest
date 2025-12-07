@@ -1,0 +1,100 @@
+@use "../helpers/" as *;
+.course-card {
+  background: var(--color-light);
+  border-radius: rem(12);
+  overflow: hidden;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #e5e8ed;
+
+  box-shadow: 0 rem(4) rem(4) rem(-4) rgba(30, 33, 44, 0.03),
+    0 rem(12) rem(10) rem(-6) rgba(154, 156, 165, 0.04);
+
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  @include hover {
+    transform: translateY(rem(-3));
+    box-shadow: 0 rem(6) rem(8) rem(-4) rgba(30, 33, 44, 0.06),
+      0 rem(18) rem(14) rem(-8) rgba(154, 156, 165, 0.08);
+  }
+  @include mobile {
+    border-radius: rem(10);
+  }
+
+  &__image {
+    width: 100%;
+    height: rem(240);
+    background: #f5f5f5;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include laptop {
+      height: rem(200);
+    }
+
+    @include mobile {
+      height: rem(180);
+    }
+  }
+
+  &__body {
+    padding: rem(24);
+    padding-bottom: rem(54);
+    display: grid;
+    row-gap: rem(12);
+    justify-items: start;
+    @include mobile {
+      padding: rem(16);
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    font-size: rem(13);
+    font-weight: 700;
+    color: white;
+    padding: rem(6) rem(12);
+    border-radius: rem(6);
+    line-height: 1;
+
+    @include mobile {
+      font-size: rem(12);
+      padding: rem(5) rem(10);
+    }
+  }
+
+  &__title {
+    font-size: rem(20);
+    font-weight: 700;
+    color: var(--color-dark);
+    line-height: 1.5;
+    text-align: left;
+    @include mobile {
+      font-size: rem(18);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    gap: rem(6);
+    align-items: center;
+    font-size: rem(14);
+    color: var(--color-dark-40);
+
+    @include mobile {
+      font-size: rem(13);
+    }
+  }
+
+  &__price {
+    font-weight: 700;
+    color: var(--color-red);
+  }
+  &__author {
+    color: var(--color-gray);
+  }
+}
